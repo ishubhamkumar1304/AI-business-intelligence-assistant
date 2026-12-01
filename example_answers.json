@@ -1,0 +1,172 @@
+{
+  "Show business overview?": {
+    "title": "Business overview",
+    "sql": "SELECT COUNT(*) AS orders, SUM(revenue) AS revenue, SUM(revenue-cost) AS gross_profit, ROUND(100.0*SUM(revenue-cost)/SUM(revenue),2) AS margin_pct FROM sales",
+    "rows": [
+      {
+        "orders": 24,
+        "revenue": 699500,
+        "gross_profit": 249000,
+        "margin_pct": 35.6
+      }
+    ],
+    "source": "data/sales.csv",
+    "score": 1.0
+  },
+  "Revenue by region?": {
+    "title": "Regional performance",
+    "sql": "SELECT region, COUNT(*) AS orders, SUM(revenue) AS revenue, SUM(revenue-cost) AS gross_profit FROM sales GROUP BY region ORDER BY revenue DESC, region",
+    "rows": [
+      {
+        "region": "North",
+        "orders": 6,
+        "revenue": 191000,
+        "gross_profit": 71500
+      },
+      {
+        "region": "West",
+        "orders": 6,
+        "revenue": 181000,
+        "gross_profit": 64500
+      },
+      {
+        "region": "South",
+        "orders": 6,
+        "revenue": 173500,
+        "gross_profit": 60000
+      },
+      {
+        "region": "East",
+        "orders": 6,
+        "revenue": 154000,
+        "gross_profit": 53000
+      }
+    ],
+    "source": "data/sales.csv",
+    "score": 1.0
+  },
+  "Revenue by category?": {
+    "title": "Product performance",
+    "sql": "SELECT category, COUNT(*) AS orders, SUM(revenue) AS revenue, SUM(revenue-cost) AS gross_profit FROM sales GROUP BY category ORDER BY revenue DESC, category",
+    "rows": [
+      {
+        "category": "Electronics",
+        "orders": 8,
+        "revenue": 340000,
+        "gross_profit": 104500
+      },
+      {
+        "category": "Home",
+        "orders": 8,
+        "revenue": 206500,
+        "gross_profit": 79000
+      },
+      {
+        "category": "Office",
+        "orders": 8,
+        "revenue": 153000,
+        "gross_profit": 65500
+      }
+    ],
+    "source": "data/sales.csv",
+    "score": 1.0
+  },
+  "Monthly revenue trend?": {
+    "title": "Monthly sales trend",
+    "sql": "SELECT substr(date,1,7) AS month, SUM(revenue) AS revenue, SUM(revenue-cost) AS gross_profit FROM sales GROUP BY month ORDER BY month",
+    "rows": [
+      {
+        "month": "2026-01",
+        "revenue": 106000,
+        "gross_profit": 31000
+      },
+      {
+        "month": "2026-02",
+        "revenue": 125000,
+        "gross_profit": 41500
+      },
+      {
+        "month": "2026-03",
+        "revenue": 84500,
+        "gross_profit": 33500
+      },
+      {
+        "month": "2026-04",
+        "revenue": 134000,
+        "gross_profit": 47500
+      },
+      {
+        "month": "2026-05",
+        "revenue": 130000,
+        "gross_profit": 48500
+      },
+      {
+        "month": "2026-06",
+        "revenue": 120000,
+        "gross_profit": 47000
+      }
+    ],
+    "source": "data/sales.csv",
+    "score": 1.0
+  },
+  "Gross margin by category?": {
+    "title": "Margin by category",
+    "sql": "SELECT category, SUM(revenue) AS revenue, SUM(revenue-cost) AS gross_profit, ROUND(100.0*SUM(revenue-cost)/SUM(revenue),2) AS margin_pct FROM sales GROUP BY category ORDER BY margin_pct DESC, category",
+    "rows": [
+      {
+        "category": "Office",
+        "revenue": 153000,
+        "gross_profit": 65500,
+        "margin_pct": 42.81
+      },
+      {
+        "category": "Home",
+        "revenue": 206500,
+        "gross_profit": 79000,
+        "margin_pct": 38.26
+      },
+      {
+        "category": "Electronics",
+        "revenue": 340000,
+        "gross_profit": 104500,
+        "margin_pct": 30.74
+      }
+    ],
+    "source": "data/sales.csv",
+    "score": 1.0
+  },
+  "Average order value?": {
+    "title": "Order value analysis",
+    "sql": "SELECT region, COUNT(*) AS orders, ROUND(AVG(revenue),2) AS average_order_value FROM sales GROUP BY region ORDER BY average_order_value DESC, region",
+    "rows": [
+      {
+        "region": "North",
+        "orders": 6,
+        "average_order_value": 31833.33
+      },
+      {
+        "region": "West",
+        "orders": 6,
+        "average_order_value": 30166.67
+      },
+      {
+        "region": "South",
+        "orders": 6,
+        "average_order_value": 28916.67
+      },
+      {
+        "region": "East",
+        "orders": 6,
+        "average_order_value": 25666.67
+      }
+    ],
+    "source": "data/sales.csv",
+    "score": 1.0
+  },
+  "How is gross margin calculated?": {
+    "title": "Revenue and profit definitions",
+    "text": "Revenue is the sum of order revenue. Gross profit is revenue minus recorded cost. Gross margin is gross profit divided by revenue, expressed as a percentage.",
+    "source": "data/knowledge.json \u00b7 K01",
+    "score": 1.0
+  }
+}

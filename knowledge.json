@@ -1,0 +1,5 @@
+[
+  {"id":"K01","title":"Revenue and profit definitions","text":"Revenue is the sum of order revenue. Gross profit is revenue minus recorded cost. Gross margin is gross profit divided by revenue, expressed as a percentage.","examples":["how is gross margin calculated","what is gross profit definition","explain revenue and cost"]},
+  {"id":"K02","title":"Dataset coverage","text":"This portfolio dataset contains fictional sales orders from January through June 2026 in four regions and three product categories. Values are in INR. Each row represents one order.","examples":["what period does the dataset cover","where does the data come from","what is the currency and scope"]},
+  {"id":"K03","title":"Reporting limitations","text":"The dataset has no customer retention, employee, supplier or forecast fields. It cannot substantiate future sales predictions or external market comparisons.","examples":["what are the limitations","can you forecast future revenue","is customer retention available"]}
+]

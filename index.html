@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>InsightDesk | AI Business Intelligence</title><link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<aside><div class="brand"><span class="logo">ID</span><div>InsightDesk<small>BUSINESS INTELLIGENCE</small></div></div><div class="section-label">WORKSPACE</div><nav><a href="#assistant">Analytics assistant</a><a href="#sources">Data & sources</a></nav><div class="aside-bottom"><span class="dot"></span> Offline demo<br><small>Shubham Kumar · Portfolio</small></div></aside>
+<main id="assistant"><header><div><div class="eyebrow">AI-ASSISTED ANALYTICS</div><h1>Ask your business data</h1><p>Explore sales, regional performance and reporting definitions through natural language.</p></div><div class="badge">Synthetic dataset · INR</div></header>
+<section id="kpis" class="kpis"></section>
+<div class="work">
+<section class="panel conversation"><div class="panel-heading"><div><h2>Analytics assistant</h2><p>Ask a supported business question</p></div><span class="pill">Local retrieval</span></div>
+<div id="messages" aria-live="polite"><div class="intro"><span class="assistant-icon">ID</span><div><h3>What would you like to explore?</h3><p>Try revenue by region, monthly performance, gross margin or reporting definitions.</p></div></div></div>
+<form id="question-form"><label class="sr" for="question">Business question</label><input id="question" placeholder="Ask a business question..." autocomplete="off" required><button type="submit">Ask <span>↗</span></button></form></section>
+<section class="panel prompts"><h2>Suggested questions</h2><p>Choose a query to explore the demo.</p><div id="suggestions"></div><div class="source-card" id="sources"><h3>Data sources</h3><p><strong>Sales orders</strong><br>24 fictional transactions, January–June 2026</p><p><strong>Reporting knowledge base</strong><br>Metric definitions, data coverage and limitations</p><p class="detail">Responses cite their source and show the retrieved query or definition.</p></div></section></div>
+<footer>Portfolio demonstration · Retrieval-based intent routing and SQLite reports · Data is fictional</footer></main></body></html>
